@@ -307,6 +307,43 @@ details.table th{font-weight:700;color:var(--ink)}
 .funders h3{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1}
 .funders p{margin:0;font-size:1.02rem}
 
+.explore-list{margin:0;padding-left:1.1em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px}
+.explore-list li{color:var(--muted)}
+.explore-list strong{color:var(--ink)}
+@media (max-width:760px){.explore-list{grid-template-columns:1fr}}
+
+/* Report apparatus */
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 28px;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.meta div{padding:14px 18px 14px 0}
+.meta div+div{padding-left:18px;border-left:1px solid var(--line)}
+.meta dt{font-size:.8rem;font-weight:700;color:var(--orange-ink);margin-bottom:4px}
+.meta dd{margin:0;font-size:.93rem;color:var(--ink);line-height:1.4}
+.exec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-bottom:32px}
+.bottomline p:not(.label){font-family:var(--serif);font-size:1.22rem;line-height:1.55;color:var(--ink)}
+.printbtn{margin-top:6px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;font-size:.9rem}
+.printbtn:hover{background:var(--navy);color:#fff}
+.keyfind{list-style:none;margin:0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.keyfind li{padding:12px 0;border-bottom:1px solid var(--line-2)}
+.keyfind li:first-child{padding-top:0}
+.keyfind li:last-child{border:0;padding-bottom:0}
+.keyfind p{margin:8px 0 0;font-size:.98rem}
+.keyfind strong{color:var(--ink)}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.qtable,.srctable{width:100%;border-collapse:collapse;font-size:.95rem;min-width:640px}
+.qtable caption,.srctable caption{text-align:left;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--ink);padding:20px 22px 12px}
+.qtable th,.qtable td,.srctable th,.srctable td{text-align:left;vertical-align:top;padding:14px 22px;border-top:1px solid var(--line-2)}
+.qtable thead th,.srctable thead th{font-size:.82rem;font-weight:700;color:var(--muted);background:var(--paper);border-top:1px solid var(--line)}
+.qtable tbody th,.srctable tbody th{color:var(--ink);font-weight:600;width:24%}
+.srctable tbody th .ev{display:flex;width:max-content;margin-bottom:8px}
+.qtable td small{display:block;color:var(--muted);font-size:.8rem;margin-top:8px}
+.fignum{font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 4px}
+.source{font-size:.8rem;color:var(--muted);font-style:italic;margin:12px 0 0}
+.tight{margin:0;padding-left:1.1em}.tight li{margin-bottom:.4em}
+.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.foothead{color:#fff;font-weight:700;margin-top:4px!important}
+.cite{font-size:.86rem!important;word-break:break-word}
+@media (max-width:900px){.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(3){padding-left:0;border-left:0}.exec,.footgrid{grid-template-columns:1fr}}
+
 /* Recommendations */
 .recs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:r}
 .recs li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-top:1px solid var(--line)}
@@ -394,14 +431,39 @@ details.table th{font-weight:700;color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+@page{size:letter;margin:14mm 14mm}
 @media print{
-  .top,.controls,.seg,.hero-cta,#progress,.toc{display:none!important}
-  body{background:#fff}
-  .deck{display:block!important;break-inside:avoid;padding:24px!important;min-height:0!important}
-  .hero,.dark,.funders{background:#fff!important;color:var(--navy)!important}
-  .hero h1,.hero .lede,.hero-meta,.stat b,.stat small,.hero-fig h2,.hero-fig .sub,.g-label,.dark h2,.dark h3,.dark .dek,.criterion p,.funders h3,.funders p{color:var(--navy)!important}
-  .hero-fig,.criterion{border-color:var(--line)}
+  .top,.controls,.seg,.hero-cta,#progress,.toc,.printbtn,details.table summary,.skip{display:none!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:10.5px}
+  body{background:#fff}
+  .deck{display:block!important;min-height:0!important;padding:0 0 10px!important;border:0!important;break-before:page}
+  .hero{break-before:auto;padding:28px 28px 24px!important;border-radius:6px}
+  .hero::before{display:none}
+  .dark{padding:24px 26px!important;border-radius:6px}
+  .slide.alt{background:#fff!important}
+  .chapter{margin-bottom:8px}
+  .sectionhead{margin-bottom:16px}
+  .sectionhead h2{font-size:2.4rem}
+  .grid,.sense,.criteria,.journey,.claims,.recs{gap:10px}
+  .panel,.figure,.criterion{padding:14px 16px}
+  .note{margin-top:12px;padding:10px 14px}
+  .big{font-size:2.6rem}
+  .figure,.panel,.criterion,tr,.recs li,.journey article,.note,.evkey{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  .qtable,.srctable{min-width:0;font-size:.95rem}
+  .qtable th,.qtable td,.srctable th,.srctable td{padding:8px 12px}
+  .db{padding-top:24px}.db-row{padding-bottom:16px}
+  .stats{margin-top:24px}
+  .footer{background:#fff!important;color:var(--navy)!important;border-top:2px solid var(--orange);padding:16px 0!important}
+  .footer strong,.foothead{color:var(--navy)!important}
+  .sources details p{max-width:none}
+  .tablewrap{break-inside:avoid}
+  .bottomline p:not(.label){font-size:1.1rem;line-height:1.45}
+  .exec{gap:14px;margin-bottom:14px}
+  .keyfind{padding:12px 16px}.keyfind li{padding:6px 0}
+  .meta{margin-bottom:14px}.meta div{padding:8px 10px 8px 0}
+  .srctable{font-size:.88rem}
 }
 </style>
 </head>
@@ -434,12 +496,12 @@ details.table th{font-weight:700;color:var(--ink)}
         <p class="hero-meta">A mixed-methods program evaluation, presented as an educational case study</p>
         <h1>Beyond digital literacy.</h1>
         <p class="lede">What happens when digital skills become a pathway to confidence, independence and opportunity?</p>
-        <a class="hero-cta" href="#overview">Explore the evidence</a>
+        <a class="hero-cta" href="#summary">Explore the evidence</a>
         <div class="tags" aria-label="Scope of this case study"><span>De-identified</span><span>Aggregate evidence</span><span>Association, not impact</span></div>
       </div>
 
       <figure class="hero-fig" aria-labelledby="heroFigTitle" style="margin:0">
-        <h2 id="heroFigTitle">Measurable progress toward proficiency</h2>
+        <h2 id="heroFigTitle">Closer, not yet certified</h2>
         <p class="sub">Median assessment scores among matched learners</p>
         <div class="gauge" id="gauge">
           <div class="g-bench" style="left:70%"><span>85% passing benchmark</span></div>
@@ -472,10 +534,59 @@ details.table th{font-weight:700;color:var(--ink)}
     </div>
 
     <div class="stats">
-      <div class="stat"><b>70</b><small>Learner records, 2020–2025</small></div>
+      <div class="stat"><b>70</b><small>Learner records</small></div>
       <div class="stat"><b>80%</b><small>Matched learners improved in basic computer skills (n=50)</small></div>
       <div class="stat"><b>94%</b><small>Matched learners improved in internet skills (n=51)</small></div>
       <div class="stat"><b>5</b><small>Historical learner testimonies reviewed</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section class="slide deck" id="summary" data-title="The evaluation at a glance." data-chapter="Framing">
+  <div class="inner">
+    <header class="sectionhead">
+      <span class="num">01</span>
+      <div>
+        <p class="kicker">Executive summary <span class="ev ev-method">Method</span></p>
+        <h2>The evaluation at a glance.</h2>
+        <p class="dek">A short version of the whole report for readers who need the answers first.</p>
+      </div>
+    </header>
+
+    <dl class="meta">
+      <div><dt>Prepared for</dt><dd>SOCW 542: Program Evaluation, University of Illinois Urbana-Champaign</dd></div>
+      <div><dt>Prepared by</dt><dd id="authors">MSW student evaluation team</dd></div>
+      <div><dt>Date</dt><dd>December 2026</dd></div>
+      <div><dt>Design</dt><dd>Retrospective mixed-methods evaluation with community sensemaking</dd></div>
+    </dl>
+
+    <div class="exec">
+      <div class="bottomline">
+        <p class="label">Bottom line</p>
+        <p>Learners with matched assessments improved in both basic computer and internet skills, and the gains were statistically significant. Most still finished below the 85% passing benchmark. Missing post-assessments and the absence of a comparison group mean the gains describe the learners who were measured and cannot be attributed to the program alone.</p>
+        <p>Community partners see success more broadly than a passing score. They value comfort, confidence and everyday independence alongside certification, and they want the next chapter of the program to offer ongoing support, not only classes.</p>
+        <button class="printbtn" type="button" onclick="window.print()">Print or save as PDF</button>
+      </div>
+      <ul class="keyfind">
+        <li><span class="ev ev-records">Program records</span><p><strong>80% and 94%</strong> of matched learners improved in basic computer and internet skills.</p></li>
+        <li><span class="ev ev-records">Program records</span><p><strong>64% and 59%</strong> remained below the 85% benchmark after the program.</p></li>
+        <li><span class="ev ev-records">Program records</span><p><strong>26% of records</strong> have a pre-score but no post-score.</p></li>
+        <li><span class="ev ev-testimony">Learner testimonies</span><p><strong>Mentorship and confidence</strong> appear repeatedly in learner accounts.</p></li>
+        <li><span class="ev ev-stakeholder">Stakeholder perspective</span><p><strong>Device fit, practice and capacity</strong> may shape outcomes as much as instruction.</p></li>
+      </ul>
+    </div>
+
+    <div class="tablewrap">
+      <table class="qtable">
+        <caption>Answers to the evaluation questions</caption>
+        <thead><tr><th scope="col">Evaluation question</th><th scope="col">What we found</th><th scope="col">Evidence available</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. How are skills used?</th><td>Testimonies and partner observations describe practical use for work, education and everyday tasks. Use after the program was not systematically measured.</td><td><span class="ev ev-testimony">Partial evidence</span></td></tr>
+          <tr><th scope="row">2. Did competency change?</th><td>Yes, in the short term. Reported mean gains of +10 points (basic computer) and +12 points (internet), both p &lt; .001. Most matched learners remained below the 85% benchmark.</td><td><span class="ev ev-records">Matched-pair evidence</span><small>n = 50 and 51; 26% of records missing post-scores</small></td></tr>
+          <tr><th scope="row">3. Can gains be sustained?</th><td>Unknown. Contact with learners was expected for about two weeks after a cohort ended. Partners identified device fit, continued practice, connectivity and staff capacity as likely factors.</td><td><span class="ev ev-proposed">Long-term evidence gap</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -484,7 +595,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="overview" data-title="Three questions. Multiple sources." data-chapter="Framing">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">01</span>
+      <span class="num">02</span>
       <div>
         <p class="kicker">Evaluation framework <span class="ev ev-method">Method</span></p>
         <h2>Three questions. Multiple sources.</h2>
@@ -511,12 +622,58 @@ details.table th{font-weight:700;color:var(--ink)}
   </div>
 </section>
 
+<!-- METHODS -->
+<section class="slide deck alt" id="methods" data-title="How the evaluation was done." data-chapter="Framing">
+  <div class="inner">
+    <header class="sectionhead">
+      <span class="num">03</span>
+      <div>
+        <p class="kicker">Methodology <span class="ev ev-method">Method</span></p>
+        <h2>How the evaluation was done.</h2>
+        <p class="dek">The team worked with records the program already had, then brought the findings back to program leadership and staff to interpret them together.</p>
+      </div>
+    </header>
+
+    <div class="tablewrap">
+      <table class="srctable">
+        <caption>Data sources and analysis</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Size</th><th scope="col">Used for</th><th scope="col">Analysis</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="ev ev-records">Program records</span>Historical participant records</th><td>70 records</td><td>Who was served and who is missing from outcome data</td><td>Descriptive summaries; comparison of baseline scores for learners with and without post-scores</td></tr>
+          <tr><th scope="row"><span class="ev ev-records">Program records</span>Northstar pre- and post-assessments</th><td>Matched pairs: n = 50 (basic computer), n = 51 (internet)</td><td>Question 2: change in competency</td><td>Median scores; mean change with 95% confidence intervals; sign tests; correlation of gains with baseline; exploratory cohort and demographic comparisons; share reaching the 85% benchmark</td></tr>
+          <tr><th scope="row"><span class="ev ev-records">Program records</span>Staff exit notes on employment</th><td>37 records</td><td>Employment status at exit</td><td>Counts by status; preliminary thematic classification by a single coder</td></tr>
+          <tr><th scope="row"><span class="ev ev-testimony">Learner testimonies</span>Historical written testimonies</th><td>5 testimonies</td><td>Question 1 and possible mechanisms of change</td><td>Qualitative thematic analysis; paraphrased for confidentiality</td></tr>
+          <tr><th scope="row"><span class="ev ev-stakeholder">Stakeholder perspective</span>Community sensemaking discussion</th><td>One discussion with leadership and program staff, December 2026</td><td>Interpreting findings, defining success, identifying barriers and future directions</td><td>Notes paraphrased and presented collectively</td></tr>
+          <tr><th scope="row"><span class="ev ev-method">Method</span>Faculty review</th><td>Course instructor</td><td>Methodological rigor and interpretation</td><td>Feedback incorporated into conclusions and claim boundaries</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <article class="panel">
+        <h3>About the Northstar assessment</h3>
+        <p>Northstar Digital Literacy is a standardized online assessment of everyday digital skills, organized into topic areas. This evaluation uses two: basic computer skills and internet skills. A score of 85% is the passing benchmark, which the community partner confirmed for certification.</p>
+      </article>
+      <article class="panel">
+        <h3>Design limitations</h3>
+        <ul class="tight">
+          <li>Retrospective: the evaluation relies on records collected for program operations, not for research.</li>
+          <li>No comparison group, so change cannot be attributed to the program.</li>
+          <li>Missing post-assessments for 26% of records.</li>
+          <li>Small samples and a single qualitative coder.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="note limit"><strong>Ethics and confidentiality:</strong> The public version is de-identified. It excludes names, organizational and location identifiers, raw scores, individual narratives and small subgroup breakdowns. The evaluation team has permission to share these findings.</div>
+  </div>
+</section>
+
 <!-- 02 -->
 <section class="slide deck alt" id="scores" data-title="Scores improved in both domains." data-chapter="What the records show">
   <div class="chapter">What the records show</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">02</span>
+      <span class="num">04</span>
       <div>
         <p class="kicker">Quantitative findings <span class="ev ev-records">Program records</span></p>
         <h2>Scores improved in both domains.</h2>
@@ -526,7 +683,7 @@ details.table th{font-weight:700;color:var(--ink)}
 
     <figure class="figure" style="margin:0">
       <div class="fighead">
-        <h3 id="scoreTitle">Median assessment scores</h3>
+        <div><p class="fignum">Figure 1</p><h3 id="scoreTitle">Median assessment scores</h3></div>
         <div class="seg" role="group" aria-label="Select score measure">
           <button id="median" aria-pressed="true">Median scores</button>
           <button id="passing" aria-pressed="false">Share at benchmark</button>
@@ -536,6 +693,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <div class="db" id="db" aria-describedby="scorecaption"></div>
       <figcaption class="caption" id="scorecaption" aria-live="polite"></figcaption>
       <details class="table"><summary>View as table</summary><div id="scoreTable"></div></details>
+      <p class="source">Source: Northstar pre- and post-assessments, learners with both scores. Figures as reported in the evaluation summary.</p>
     </figure>
 
     <div class="note"><strong>Reported mean gains:</strong> +10 percentage points in basic computer skills (95% CI: +6 to +13); +12 points in internet skills (95% CI: +8 to +16). Both sign tests p &lt; .001. The community partner confirmed the 85% passing benchmark for certification; passing the assessment is not the same as verifying certificate receipt.</div>
@@ -546,7 +704,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="variation" data-title="Improvement is not the same as mastery." data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">03</span>
+      <span class="num">05</span>
       <div>
         <p class="kicker">Variation and proficiency <span class="ev ev-records">Program records</span></p>
         <h2>Improvement is not the same as mastery.</h2>
@@ -555,6 +713,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </header>
     <div class="grid">
       <article class="panel">
+        <p class="fignum">Figure 2a</p>
         <h3>Basic computer skills</h3>
         <div class="big warm">64%</div>
         <p>Below the 85% assessment benchmark at post-assessment.</p>
@@ -562,6 +721,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <p class="caption">Matched learners, n=50. Navy segment: at or above the benchmark.</p>
       </article>
       <article class="panel">
+        <p class="fignum">Figure 2b</p>
         <h3>Internet skills</h3>
         <div class="big warm">59%</div>
         <p>Below the 85% assessment benchmark at post-assessment.</p>
@@ -571,7 +731,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </div>
     <div class="grid" style="margin-top:20px">
       <article class="panel"><h3>Starting point matters</h3><p>Lower baseline scores were associated with larger gains (reported correlations −0.71 and −0.66). Ceiling effects and regression to the mean may explain part of the relationship.</p></article>
-      <article class="panel"><h3>Differences are inconclusive</h3><p>Cohort-year ANOVAs did not detect statistically significant differences in basic computer skills (p = .105) or internet skills (p = .124). This does not establish equivalence across cohorts; small samples limit precision.</p></article>
+      <article class="panel"><h3>Differences are inconclusive</h3><p>Cohort and demographic comparisons did not show clear differences in change. Small samples limit precision; absence of significance does not establish equivalence.</p></article>
     </div>
   </div>
 </section>
@@ -580,7 +740,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="missing" data-title="Who is missing from the outcome story?" data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">04</span>
+      <span class="num">06</span>
       <div>
         <p class="kicker">Representation <span class="ev ev-records">Program records</span></p>
         <h2>Who is missing from the outcome story?</h2>
@@ -589,11 +749,13 @@ details.table th{font-weight:700;color:var(--ink)}
     </header>
     <div class="grid">
       <article class="figure">
+        <p class="fignum">Figure 3</p>
         <h3>Each square is one record</h3>
         <div class="waffle" id="dots" role="img" aria-label="70 records: 18 with pre scores but no post scores, 52 other records"></div>
         <div class="legend"><span><i class="k-orange"></i>18 with pre-score but no post-score</span><span><i class="k-navy"></i>52 other records</span></div>
         <div class="big warm">26%</div>
         <p>Have a pre-score but no post-score.</p>
+        <p class="source">Source: historical participant records (n = 70).</p>
       </article>
       <article class="panel">
         <h3>Interpret the missingness</h3>
@@ -602,7 +764,7 @@ details.table th{font-weight:700;color:var(--ink)}
           <div><b>76%</b><small>Median baseline computer score, matched learners</small></div>
         </div>
         <p>This difference suggests that observed improvements may not fully describe the broader learner population.</p>
-        <div class="note" style="margin-top:16px"><span class="ev ev-stakeholder" style="margin-bottom:10px">Stakeholder perspective</span><br>Staff described an interrupted cohort, withdrawals and competing family or personal responsibilities. Enrollment replacement and discomfort with computers may also have affected participation. These explanations cannot be linked systematically to individual missing scores.</div>
+        <div class="note" style="margin-top:16px"><span class="ev ev-stakeholder" style="margin-bottom:10px">Stakeholder perspective</span><br>Staff described several possible reasons: one cohort that could not be completed, learners who stopped attending, family and time demands, reluctance to repeat testing and computer discomfort. Open seats were sometimes refilled from a waiting list. Individual reasons and completion status are not established by missing scores alone.</div>
       </article>
     </div>
   </div>
@@ -612,7 +774,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="employment" data-title="Work at exit is not work caused by the program." data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">05</span>
+      <span class="num">07</span>
       <div>
         <p class="kicker">Economic opportunity <span class="ev ev-records">Program records</span></p>
         <h2>Work at exit is not work caused by the program.</h2>
@@ -621,6 +783,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </header>
     <div class="grid">
       <article class="figure">
+        <p class="fignum">Figure 4</p>
         <h3>Recorded employment at exit</h3>
         <div class="big">65%</div>
         <p>24 of 37 were recorded as working.</p>
@@ -630,15 +793,17 @@ details.table th{font-weight:700;color:var(--ink)}
           <span class="dark" style="width:13.513%;background:var(--sand)" data-tip="Uncertain: 5 of 37">5</span>
         </div>
         <div class="legend"><span><i class="k-navy"></i>Working</span><span><i class="k-slate"></i>Not working</span><span><i class="k-sand"></i>Uncertain</span></div>
+        <p class="source">Source: staff-written exit notes (n = 37).</p>
       </article>
       <article class="figure">
+        <p class="fignum">Figure 5</p>
         <h3>Recurring employment themes</h3>
         <p class="caption">Number of notes; themes overlap (n=37).</p>
         <div id="themes"></div>
         <p class="caption" style="margin-top:14px">Preliminary single-coder classifications from the reported analysis.</p>
       </article>
     </div>
-    <div class="note limit">Score gains did not clearly distinguish those working at exit from those not working. Without systematic intake and follow-up employment measures, changes in employment cannot be attributed to the program.</div>
+    <div class="note limit">Score gains did not clearly distinguish those working at exit from those not working. Without systematic intake and follow-up employment measures, changes in employment cannot be attributed to the program. Staff noted that contact with learners was expected for only about two weeks after a cohort ended, which explains why longer-term outcomes are not in the records.</div>
   </div>
 </section>
 
@@ -647,7 +812,7 @@ details.table th{font-weight:700;color:var(--ink)}
   <div class="chapter">What people described</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">06</span>
+      <span class="num">08</span>
       <div>
         <p class="kicker">Qualitative evidence <span class="ev ev-testimony">Learner testimonies</span></p>
         <h2>Learning is relational.</h2>
@@ -662,6 +827,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <article><p class="label">Practical</p><h3>Work and access</h3><p>Accounts connected digital tools to career or business aspirations and highlighted the role of technology access.</p></article>
       </div>
       <div class="note limit"><strong>Limits:</strong> These five selected, positive testimonies cannot represent every learner. Many applications are prospective or described during participation, not verified long-term outcomes.</div>
+      <div class="note" style="margin-top:14px"><span class="ev ev-stakeholder" style="margin-bottom:10px">Stakeholder perspective</span><br><strong>How testimonies were gathered:</strong> Staff explained that learners usually wrote them at the end of the program in response to open prompts, such as describing how they felt now that they had finished. The prompts varied by instructor and did not ask about challenges. Staff recalled that the most common struggles were with the computer itself: typing, fear of the machine and a preference for phones or tablets.</div>
     </div>
   </div>
 </section>
@@ -670,11 +836,11 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck dark" id="success" data-title="Success has more than one dimension." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">07</span>
+      <span class="num">09</span>
       <div>
         <p class="kicker">Community-informed evaluation criteria <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>Success has more than one dimension.</h2>
-        <p class="dek">Program partners supported retaining the certification standard and described improvement and comfort with technology as meaningful forms of success in their own right.</p>
+        <p class="dek">The partner supports the existing certification standard while recognizing practical, participant-specific gains.</p>
       </div>
     </header>
     <div class="criteria">
@@ -687,7 +853,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <article class="criterion">
         <div class="cmark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M18 33l10 10 19-21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Confidence and independence</h3>
-        <p>Partners prioritized comfort with technology as a foundation for continued learning. Selected testimonies describe perceived gains; confidence was not measured systematically.</p>
+        <p>Comfort with technology may support willingness to practice and learn independently. Testimonies describe perceived gains.</p>
         <span class="ev ev-testimony">Qualitative indications</span>
       </article>
       <article class="criterion">
@@ -697,7 +863,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <span class="ev ev-proposed">Long-term evidence gap</span>
       </article>
     </div>
-    <div class="note"><strong>Evaluative judgment:</strong> Significant pre/post gains support a favorable but qualified assessment of short-term skill development. Proficiency remained limited; broader benefits are suggested by selected accounts, not comprehensively measured. No comparison group establishes causal impact.</div>
+    <div class="note"><strong>Evaluative judgment:</strong> Measured skills improved, but certification-level performance remained limited. Broader success is plausible and supported by selected qualitative accounts, not comprehensively measured.</div>
   </div>
 </section>
 
@@ -705,7 +871,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="sensemaking" data-title="The people behind the numbers." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">08</span>
+      <span class="num">10</span>
       <div>
         <p class="kicker">Participatory interpretation <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>The people behind the numbers.</h2>
@@ -714,12 +880,13 @@ details.table th{font-weight:700;color:var(--ink)}
     </header>
     <div class="sense">
       <article class="panel"><p class="verb">Confirmed</p><h3>Maintain the standard</h3><p>The 85% benchmark remains appropriate for certification. Improvement below that level still has value.</p></article>
-      <article class="panel"><p class="verb">Complicated</p><h3>Employment is one outcome</h3><p>Workforce development remains an important objective, but partners also value skills for daily life, supporting children and independence among older adults. Employment is not the sole criterion of success.</p></article>
-      <article class="panel"><p class="verb">Contextualized</p><h3>Missing assessments</h3><p>An interrupted cohort, participant withdrawals, caregiving and personal demands were reported. Pressure to fill available places complicated retention and documentation. Missing scores alone cannot establish why a learner left.</p></article>
-      <article class="panel"><p class="verb">Added</p><h3>Learning conditions</h3><p>Partners described fear of desktop computers, frustration with typing and a preference for phones or tablets. Some learners sought help outside class; applying skills in everyday life remained challenging.</p></article>
+      <article class="panel"><p class="verb">Complicated</p><h3>Employment is one outcome</h3><p>Workforce development shaped the original program, but some learners seek digital independence rather than employment.</p></article>
+      <article class="panel"><p class="verb">Contextualized</p><h3>Missing assessments</h3><p>Staff described withdrawal, reluctance to take further tests, computer anxiety and competing demands. These are plausible explanations, not verified classifications.</p></article>
+      <article class="panel"><p class="verb">Reframed</p><h3>Comfort before scores</h3><p>Representatives said a learner's comfort with technology matters more to them than the score, because comfort gives people the motivation to keep building their skills.</p></article>
+      <article class="panel"><p class="verb">Extended</p><h3>Learning continues after class</h3><p>Learners keep access to their assessment accounts and can practice at home, and staff described fielding calls from former learners with everyday computer questions. This informal support is not captured in the records.</p></article>
+      <article class="panel"><p class="verb">Added</p><h3>Learning conditions</h3><p>Device preferences, continued opportunities to practice and limited staff capacity may shape the outcomes visible in the records.</p></article>
     </div>
-    <div class="note"><strong>Representation:</strong> Partners suggested that recruitment settings and public perceptions of the organization may influence who enrolls. These are hypotheses, not established explanations for demographic disparities.</div>
-    <div class="note limit"><strong>Unresolved:</strong> No formal weighting of proficiency, comfort, independence and employment was established. Reasons for individual missing scores, differences in teaching across cohorts and sustained skill use remain uncertain. Testimonial prompts varied by instructor; selected accounts cannot establish the absence of negative experiences.</div>
+    <div class="note limit"><strong>Unresolved:</strong> The frequency and effect of these factors are unknown. Representatives offered practitioner observations; former learners with negative or interrupted experiences remain underrepresented. Agreement with the overall evaluation does not imply consensus on every interpretation.</div>
   </div>
 </section>
 
@@ -727,7 +894,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="equity" data-title="The barrier is not always a lack of skill." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">09</span>
+      <span class="num">11</span>
       <div>
         <p class="kicker">Digital equity <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>The barrier is not always a lack of skill.</h2>
@@ -736,6 +903,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </header>
     <div class="equity">
       <article class="panel" style="text-align:center">
+        <p class="fignum">Figure 6</p>
         <h3>Digital participation</h3>
         <svg viewBox="0 0 320 260" role="img" aria-label="Conceptual factors surrounding digital participation: skills, devices, internet, support, time and access">
           <g fill="none" stroke="#13294b" stroke-opacity=".16"><circle cx="160" cy="130" r="108"/><circle cx="160" cy="130" r="80"/></g>
@@ -751,12 +919,13 @@ details.table th{font-weight:700;color:var(--ink)}
           </g>
         </svg>
         <p class="caption" style="margin:0">Conceptual factors, not quantified effects.</p>
+        <p class="source">Source: community sensemaking discussion.</p>
       </article>
       <div class="panel elist">
-        <div><b>Device fit</b><p>Familiar phones and tablets may not prepare learners for desktop-based tasks.</p></div>
+        <div><b>Device fit</b><p>Familiar phones and tablets may not prepare learners for desktop-based tasks. Staff observed that many older learners were introduced to technology through phones rather than computers, and practiced there.</p></div>
         <div><b>Practice and connectivity</b><p>Skills need opportunities for continued use, equipment and access to the internet.</p></div>
         <div><b>Life circumstances</b><p>Caregiving, work and prior educational experiences may shape participation.</p></div>
-        <div><b>Organizational capacity</b><p>Funding and staffing constraints can influence services, data collection and follow-up. Partners described a short formal follow-up window and limited contact with earlier cohorts.</p></div>
+        <div><b>Organizational capacity</b><p>Funding and staffing constraints can influence services, data collection and follow-up.</p></div>
       </div>
     </div>
   </div>
@@ -767,13 +936,14 @@ details.table th{font-weight:700;color:var(--ink)}
   <div class="chapter">Interpretation and next steps</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">10</span>
+      <span class="num">12</span>
       <div>
         <p class="kicker">Program theory <span class="ev ev-proposed">Hypothesis to test</span></p>
         <h2>A possible pathway to change.</h2>
         <p class="dek">Integrating the evidence suggests a mechanism worth testing, rather than a demonstrated causal chain.</p>
       </div>
     </header>
+    <p class="fignum">Figure 7. Proposed program theory</p>
     <div class="flow">
       <div class="step"><p class="label">Inputs</p><h3>Access + instruction</h3><p>Equipment and guided learning</p></div>
       <div class="step"><p class="label">Mechanisms</p><h3>Support + confidence</h3><p>Mentorship and engagement</p></div>
@@ -789,7 +959,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="navigator" data-title="From instruction to digital navigation." data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">11</span>
+      <span class="num">13</span>
       <div>
         <p class="kicker">Future direction <span class="ev ev-proposed">Proposed direction</span></p>
         <h2>From instruction to digital navigation.</h2>
@@ -802,14 +972,20 @@ details.table th{font-weight:700;color:var(--ink)}
       <article><div class="jn">03</div><h3>Apply</h3><p>Practice using digital tools for work, education, services and daily life.</p></article>
       <article><div class="jn">04</div><h3>Sustain</h3><p>Explore continued access, follow-up and individualized assistance.</p></article>
     </div>
-    <div class="grid" style="margin-top:20px">
-      <article class="panel"><p class="label">Proposed expansion</p><h3>More places to learn</h3><p>Develop a dedicated computer laboratory and explore instruction at community agencies. Offer practical support for learners whose goals extend beyond employment.</p></article>
-      <article class="panel"><p class="label">Proposed collaboration</p><h3>A community digital equity network</h3><p>Explore a coalition of service providers and referral pathways through services such as 211, with holistic support for digital access and everyday tasks.</p></article>
+    <div class="panel explore" style="margin-top:24px">
+      <p class="kicker" style="margin-bottom:14px">What partners are already exploring <span class="ev ev-proposed">Proposed or untested</span></p>
+      <ul class="explore-list">
+        <li><strong>A dedicated computer lab</strong> and classes hosted in the community at partner agencies.</li>
+        <li><strong>Public benefit work requirements.</strong> New Medicaid work requirements for some adults can be met through education, and courses could be offered to help fulfill them.</li>
+        <li><strong>Referral lines.</strong> Asking callers to a regional information and referral helpline whether they need help with digital skills, and pointing them to free classes.</li>
+        <li><strong>A local coalition</strong> of organizations that share digital literacy as part of their mission, building a network of tech classes.</li>
+      </ul>
+      <p class="caption" style="margin:12px 0 0">Representatives also noted that without new grant or sponsor support, the next session will be difficult to offer.</p>
     </div>
-    <div class="note proposal"><strong>Proposed service model:</strong> These are directions raised by partners, not evaluated components with proven effects or secured funding. Test feasibility, reach and outcomes before making impact claims.</div>
+    <div class="note proposal"><strong>Proposed service model:</strong> Digital navigation is a future direction raised in discussion, not an evaluated component with proven effects. Its feasibility and outcomes should be tested.</div>
     <div class="funders">
       <div><p class="label">For community partners and funders</p><h3>Invest in the conditions that make learning usable.</h3></div>
-      <p>Consider investment in accessible instruction, technology access, continued practice and individualized assistance. Pair reach and retention measures with competency, confidence and sustained participation; no funding amount or impact forecast is established.</p>
+      <p>Consider resources for technology access, supportive instruction and ongoing assistance. Track outcomes across competency, confidence and sustained participation before making impact or scale claims.</p>
     </div>
   </div>
 </section>
@@ -818,7 +994,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="actions" data-title="Make the next evaluation stronger." data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">12</span>
+      <span class="num">14</span>
       <div>
         <p class="kicker">From evidence to action <span class="ev ev-proposed">Recommendations</span></p>
         <h2>Make the next evaluation stronger.</h2>
@@ -826,12 +1002,12 @@ details.table th{font-weight:700;color:var(--ink)}
       </div>
     </header>
     <ol class="recs">
-      <li><div><strong>Standardize and recover records.</strong><p>Confirm completion status and distinguish enrollment, withdrawal, replacement and missing assessments. Record reasons for discontinuation where participants voluntarily provide them.</p></div></li>
+      <li><div><strong>Standardize and recover records.</strong><p>Confirm completion status and resolve data-quality issues. Track why post-assessments are missing.</p></div></li>
       <li><div><strong>Support proficiency without narrowing success.</strong><p>Retain the 85% benchmark for certification, offer targeted support below it, and measure confidence and everyday functional independence separately.</p></div></li>
-      <li><div><strong>Measure employment systematically.</strong><p>For learners pursuing employment, record relevant status at intake and exit and collect follow-up outcomes. Avoid treating non-employment goals as failure.</p></div></li>
-      <li><div><strong>Capture sustained use and empowerment.</strong><p>Capture participant-defined goals at intake, practical task performance and confidence at exit, and sustained skill use through feasible follow-up. Include learners with interrupted participation.</p></div></li>
+      <li><div><strong>Measure employment systematically.</strong><p>Record employment, hours, job type and wages at intake and exit; collect follow-up outcomes.</p></div></li>
+      <li><div><strong>Capture sustained use and empowerment.</strong><p>Ask about access, digital skill use and confidence after the program. Include learners with interrupted participation.</p></div></li>
       <li><div><strong>Explore digital navigation and continued access.</strong><p>Pilot individualized support, device and connectivity referrals, and follow-up; evaluate feasibility before expansion.</p></div></li>
-      <li><div><strong>Strengthen qualitative rigor.</strong><p>Use consistent, voluntary testimony prompts that invite both benefits and challenges. Have a second coder independently code the notes and resolve differences transparently.</p></div></li>
+      <li><div><strong>Strengthen qualitative rigor.</strong><p>Have a second coder independently code the notes; assess agreement and resolve differences transparently.</p></div></li>
     </ol>
   </div>
 </section>
@@ -840,7 +1016,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="limits" data-title="What can we conclude?" data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">13</span>
+      <span class="num">15</span>
       <div>
         <p class="kicker">Methods and claim boundaries <span class="ev ev-method">Method</span></p>
         <h2>What can we conclude?</h2>
@@ -864,7 +1040,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </div>
     <div class="panel sources">
       <h3>Evidence notes</h3>
-      <details open><summary>Quantitative source</summary><p>The team's summary worksheet reports 70 records, paired assessment results, sign tests, confidence intervals, exploratory comparisons and employment note classifications. Figures are reproduced as reported and rounded. The December 2026 findings draft also reports statistically significant paired pre/post differences and cohort-year ANOVA p-values of .105 and .124. The public case study does not include underlying learner records or independently recalculate these estimates.</p></details>
+      <details open><summary>Quantitative source</summary><p>The team's summary worksheet reports 70 records, paired assessment results, sign tests, confidence intervals, exploratory comparisons and employment note classifications. Figures are reproduced as reported and rounded. The public case study does not include underlying learner records or independently recalculate these estimates.</p></details>
       <details><summary>Qualitative source</summary><p>Five historical testimonies were reviewed for broad recurring themes. The public version contains paraphrases only. The original testimony selection process and full representation are unknown.</p></details>
       <details><summary>Community sensemaking source</summary><p>December 2026 discussion with program representatives. Statements are paraphrased and presented collectively because automated speaker attribution is uncertain. These observations contextualize the findings; they are not independently measured outcomes or representative learner testimony.</p></details>
       <details><summary>Data ethics and dissemination</summary><p>Names, organization and location identifiers, individual narratives, original documents, raw scores and demographic breakdowns are excluded. No small subgroup breakdowns are shown. This is an educational case study, not an official organizational statement. No logos or affiliation claims are used.</p></details>
@@ -872,31 +1048,21 @@ details.table th{font-weight:700;color:var(--ink)}
   </div>
 </section>
 
-<!-- 14 -->
-<section class="slide deck dark" id="investment" data-title="Build capacity for everyday life." data-chapter="Interpretation and next steps">
-  <div class="inner">
-    <header class="sectionhead">
-      <span class="num">14</span>
-      <div>
-        <p class="kicker">For boards, donors and community partners <span class="ev ev-proposed">Future investment</span></p>
-        <h2>Build capacity for everyday life.</h2>
-        <p class="dek">Support digital literacy as a community-wide life skill while preserving workforce development and rigorous measures of progress.</p>
-      </div>
-    </header>
-    <div class="criteria">
-      <article class="criterion"><div class="cmark">80%</div><h3>Basic computer skills</h3><p>Share improving among 50 learners with paired assessments.</p><span class="ev ev-records">Reported progress</span></article>
-      <article class="criterion"><div class="cmark">94%</div><h3>Internet skills</h3><p>Share improving among 51 learners with paired assessments.</p><span class="ev ev-records">Reported progress</span></article>
-      <article class="criterion"><div class="cmark">85%</div><h3>Keep the standard</h3><p>Retain the proficiency benchmark while separately measuring practical use, confidence and participant goals.</p><span class="ev ev-stakeholder">Partner perspective</span></article>
-    </div>
-    <div class="note"><strong>Investment priorities:</strong> Explore accessible learning spaces, community-based classes, individualized support and referral partnerships. Pair expansion with stronger retention records and follow-up. The evidence supports short-term progress among matched learners, not a guaranteed employment or long-term impact.</div>
-  </div>
-</section>
 </main>
 
 <footer class="footer">
-  <div class="inner">
-    <p><strong>Beyond Digital Literacy</strong></p>
-    <p>De-identified graduate program evaluation case study. Based on an evaluation summary, historical testimonies and a community sensemaking discussion. Descriptive and exploratory evidence; not a causal impact evaluation. No participant-level data are included.</p>
+  <div class="inner footgrid">
+    <div>
+      <p><strong>Beyond Digital Literacy</strong></p>
+      <p>De-identified graduate program evaluation case study. Based on an evaluation summary, historical testimonies and a community sensemaking discussion. Descriptive and exploratory evidence; not a causal impact evaluation. No participant-level data are included.</p>
+      <p>Prepared for SOCW 542: Program Evaluation, School of Social Work, University of Illinois Urbana-Champaign. This is an educational case study, not an official statement of the community partner.</p>
+    </div>
+    <div>
+      <p class="foothead">Suggested citation</p>
+      <p class="cite"><span id="citeAuthors">SOCW 542 Evaluation Team</span>. (2026). <em>Beyond digital literacy: A mixed-methods evaluation of a community digital literacy program</em> [Educational case study]. University of Illinois Urbana-Champaign. https://getoutmybelly.github.io/beyond-digital-literacy/</p>
+      <p class="foothead">Acknowledgments</p>
+      <p>The team thanks the program's leadership and staff for sharing records and for their time and candor in the community sensemaking discussion, and the learners whose experiences are reflected here.</p>
+    </div>
   </div>
 </footer>
 
@@ -1084,6 +1250,8 @@ details.table th{font-weight:700;color:var(--ink)}
     const dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 60) show(active + (dx < 0 ? 1 : -1));
   }, {passive:true});
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
+  addEventListener('afterprint', () => document.querySelectorAll('details').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }));
   document.querySelector('.brand').addEventListener('click', e => { if (presenting) { e.preventDefault(); show(0); } });
 })();
 </script>
