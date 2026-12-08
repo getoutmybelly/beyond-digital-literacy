@@ -563,6 +563,26 @@ details.table th{font-weight:700;color:var(--ink)}
 @media (max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gtile.w2{grid-column:1/-1}.takeaway{grid-template-columns:1fr}.takeaway div{padding:14px 0!important;border-left:0!important}.takeaway div+div{border-top:1px solid #ffffff26}}
 @media (max-width:760px){.glance{grid-template-columns:1fr}.gtile{padding:20px}}
 @media print{.glance{gap:10px}.gtile{padding:14px 16px;break-inside:avoid}.dl{display:none}}
+
+/* Evidence strength meter */
+.strength{display:grid;gap:10px;margin-top:6px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 150px 96px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line-2)}
+.srow:first-child{border-top:0}
+.srow p{margin:0;font-size:.92rem;color:var(--ink);font-weight:600;line-height:1.35}
+.srow p small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.meter i{height:12px;border-radius:3px;background:var(--line-2)}
+.meter.s4 i{background:var(--navy)}
+.meter.s3 i:nth-child(-n+3){background:var(--navy)}
+.meter.s2 i:nth-child(-n+2){background:var(--orange)}
+.meter.s1 i:nth-child(1){background:var(--orange)}
+.srow b{font-size:.82rem;color:var(--ink);font-weight:700}
+.vsbar{display:grid;gap:12px;margin:10px 0 4px}
+.vsbar div{display:grid;grid-template-columns:130px 1fr 52px;gap:12px;align-items:center;font-size:.88rem}
+.vsbar span.b{height:22px;border-radius:4px;background:var(--navy)}
+.vsbar span.b.s{background:var(--slate)}
+.vsbar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:760px){.srow{grid-template-columns:1fr 110px}.srow b{grid-column:2}.vsbar div{grid-template-columns:100px 1fr 44px}}
 </style>
 </head>
 <body>
@@ -698,15 +718,15 @@ details.table th{font-weight:700;color:var(--ink)}
         <div class="prow-label"><span>Internet Basics</span><span>14 → 21 of 51 passing</span></div>
         <div class="picto" id="pPassI" role="img" aria-label="51 learners: 14 passing before, 7 newly passing after, 30 still below 85%"></div>
         <div class="pk"><span><i style="background:var(--navy)"></i>Passing before</span><span><i style="background:var(--orange)"></i>Newly passing after</span><span><i style="background:var(--line)"></i>Still below 85%</span></div>
-        <p class="gnote">Shows the net change in the number passing. Counts are derived from reported percentages.</p>
+        <p class="gnote">Shows the net change in the number passing. On Basic Computer Skills, 9 of the 39 learners who started below 85% passed after the program; 2 who had passed before fell below at post, so the net gain is 7.</p>
       </article>
 
       <article class="gtile">
         <p class="gk">Work at exit</p>
-        <h3>24 of 37 were working</h3>
+        <h3>24 of 37 were working at exit</h3>
         <div class="picto" id="pWork" role="img" aria-label="37 learners with exit notes: 24 working, 8 not working, 5 uncertain"></div>
         <div class="pk"><span><i style="background:var(--navy)"></i>Working (24)</span><span><i style="background:var(--slate)"></i>Not working (8)</span><span><i style="background:var(--sand)"></i>Uncertain (5)</span></div>
-        <p class="gnote">No record of who had work at entry, so this is a snapshot, not a change caused by the program.</p>
+        <p class="gnote">With the 5 unclear notes, the true share is between 65% and 78%. No record of who had work at entry, so this is a snapshot, not a change caused by the program.</p>
       </article>
 
       <article class="gtile navy">
@@ -725,6 +745,14 @@ details.table th{font-weight:700;color:var(--ink)}
         <div class="bubbles" id="pThemes" aria-hidden="true"></div>
         <p style="margin:0;color:#dce5f2">Learners described mastering everyday tools, then a shift from doubting to trusting they could learn. Many credited instructors who cared about more than finishing the class.</p>
         <p class="gnote">From eight curated testimonials. They show what learners chose to share, not how common it was.</p>
+      </article>
+
+      <article class="gtile w3">
+        <p class="gk">How sure can we be?</p>
+        <h3>Some findings are solid. Others are only a first look.</h3>
+        <p class="gsub">Strength of the evidence behind each answer, from the team's analysis workbook.</p>
+        <div class="strength" id="strength"></div>
+        <p class="gnote">Strong: a direct count. Moderate: matched pairs or coded notes, with no comparison group. Weak: small groups and exploratory tests. Insufficient: too few cases to say anything.</p>
       </article>
 
       <article class="gtile navy w3">
@@ -909,7 +937,7 @@ details.table th{font-weight:700;color:var(--ink)}
     </div>
     <p class="source">Only learners with both assessments are included. 18 of 70 learners have a pre-test but no post-test. Counts are derived from reported percentages.</p>
 
-    <div class="note"><strong>How big were the gains?</strong> Basic Computer Skills rose by an average of +10 percentage points (95% CI: +6 to +13; paired t-test, t(49) = 5.65, p &lt; .001). Internet Basics rose by +12 points (95% CI: +8 to +16; t(50) = 5.54, p &lt; .001). Both are large effects by conventional standards (Cohen's d<sub>z</sub> = 0.80 and 0.78). The community partner confirmed the 85% passing benchmark for certification; passing the assessment is not the same as verifying certificate receipt.</div>
+    <div class="note"><strong>How big were the gains?</strong> Basic Computer Skills rose by an average of +10 percentage points (95% CI: +6 to +13; paired t-test, t(49) = 5.65, p &lt; .001). Internet Basics rose by +12 points (95% CI: +8 to +16; t(50) = 5.54, p &lt; .001). Both are large effects by conventional standards (Cohen's d<sub>z</sub> = 0.80 and 0.78). A sign test, which makes no assumption about the shape of the data, agrees (p &lt; .001 for both). The community partner confirmed the 85% passing benchmark for certification; passing the assessment is not the same as verifying certificate receipt.</div>
     <div class="note limit"><strong>Two sets of numbers:</strong> The program's own 2025 summary reported mean gains of about 22 and 25 points with 97% completion, roughly twice the gains in the matched records, where a quarter of learners lack a post-test. Until the two are reconciled, the matched-record estimate is the more conservative and better documented one.</div>
   </div>
 </section>
@@ -944,8 +972,8 @@ details.table th{font-weight:700;color:var(--ink)}
       </article>
     </div>
     <div class="grid" style="margin-top:20px">
-      <article class="panel"><h3>Gains were largest for low starters</h3><p>Pre-test scores were strongly and negatively related to change (r(48) = −.71 and r(49) = −.66). On Basic Computer Skills, learners who began below passing gained about 13 points, while those already at or above it gained nothing on average. Three explanations fit, and the data cannot separate them: instruction helps most where there is most to learn, strong starters hit a ceiling, and regression to the mean pulls unusually low first scores up on a retest with or without instruction.</p></article>
-      <article class="panel"><h3>Who benefits most? We cannot tell yet</h3><p>Tests by cohort, age, race and ethnicity, location, education and income found no significant differences. With about ten learners per cohort, these tests could detect only very large differences, and cohort still explained an estimated 14% to 15% of the variation in gains. The results neither show that groups differed nor that they did equally well. Gender could not be analyzed because only 7 of 70 learners were men. Who benefits most remains an open question.</p></article>
+      <article class="panel"><h3>Gains were largest for low starters</h3><p>Pre-test scores were strongly and negatively related to change (r(48) = −.71 and r(49) = −.66). On Basic Computer Skills, learners who began below passing gained about 13 points, while those already at or above it gained nothing on average. Of the 39 who started below 85%, 9 (23%) passed afterward. Three explanations fit, and the data cannot separate them: instruction helps most where there is most to learn, strong starters hit a ceiling, and regression to the mean pulls unusually low first scores up on a retest with or without instruction.</p></article>
+      <article class="panel"><h3>Who benefits most? We cannot tell yet</h3><p>Tests by cohort, age, race and ethnicity, location, education and income found no significant differences. Average gains ranged widely by cohort, from about 1 to 17 points on Basic Computer Skills and 5 to 29 points on Internet Basics, and one early cohort started near the ceiling. But with about ten learners per cohort, these tests could detect only very large differences; cohort explained an estimated 14% to 15% of the variation in gains. The results neither show that groups differed nor that they did equally well. Gender could not be analyzed because only 7 of 70 learners were men. Who benefits most remains an open question.</p></article>
     </div>
   </div>
 </section>
@@ -1013,7 +1041,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <p class="fignum">Figure 4</p>
         <h3>Recorded employment at exit</h3>
         <div class="big">65%</div>
-        <p>24 of 37 were recorded as working.</p>
+        <p>24 of 37 were recorded as working. Counting the 5 unclear notes, the true share lies between 65% and 78%.</p>
         <div class="pbar" style="height:40px" role="img" aria-label="24 working, 8 not working, 5 uncertain">
           <span style="width:64.865%;background:var(--navy)" data-tip="Working: 24 of 37">24</span>
           <span style="width:21.622%;background:var(--slate)" data-tip="Not working: 8 of 37">8</span>
@@ -1027,7 +1055,25 @@ details.table th{font-weight:700;color:var(--ink)}
         <h3>Recurring employment themes</h3>
         <p class="caption">Number of notes; themes overlap (n=37).</p>
         <div id="themes"></div>
-        <p class="caption" style="margin-top:14px">Preliminary single-coder classifications from the reported analysis.</p>
+        <p class="caption" style="margin-top:14px">Preliminary single-coder classifications from the reported analysis. Gig or independent work showed up both as a supplement to a kept job (3 notes) and as a route into work (4 notes). Only 3 of the 11 job-search notes describe what the search involved.</p>
+      </article>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <article class="figure">
+        <p class="fignum">Figure 4b</p>
+        <h3>Bigger score gains did not go with work</h3>
+        <p class="caption">Average Basic Computer Skills gain, in points, by work status at exit</p>
+        <div class="vsbar" role="img" aria-label="Average gain: 10 points for learners in work (21), 13 points for learners not in work (8)">
+          <div><span>In work (21)</span><span class="b" style="width:76.9%"></span><b>+10</b></div>
+          <div><span>Not in work (8)</span><span class="b s" style="width:100%"></span><b>+13</b></div>
+        </div>
+        <p class="source">Learners with both an exit note and matched scores. Association only; small groups.</p>
+      </article>
+      <article class="panel">
+        <p class="label">Who still needs help</p>
+        <h3>8 learners left without work</h3>
+        <p>Seven were still looking for a job and one was outside the labor market. The analysis suggests routing job seekers to placement support and connecting others to different services.</p>
+        <p class="caption" style="margin:0">Gender cannot be compared here: only 3 of the 37 notes are for men.</p>
       </article>
     </div>
     <div class="note limit"><strong>A state, not a change:</strong> Without a record of who had work at entry, "working at exit" describes one point in time. It cannot show change or be credited to the program, and the 33 learners without notes are absent from this picture. Score gains did not clearly distinguish those working at exit from those not working. Staff noted that contact with learners was expected for only about two weeks after a cohort ended, which explains why longer-term outcomes are not in the records.</div>
@@ -1410,7 +1456,7 @@ details.table th{font-weight:700;color:var(--ink)}
   document.getElementById('dots').innerHTML = Array.from({length:70}, (_, i) => `<span class="${i >= 52 ? 'miss' : ''}" aria-hidden="true"></span>`).join('');
   document.getElementById('themes').innerHTML = [
     ['Keeping or growing a job',17],['Unemployment / job search',11],['Entering employment',10],['Gig / independent work',7]
-  ].map(([name,n]) => `<div class="theme"><p><span>${name}</span><strong>${n}</strong></p><div class="t" role="img" aria-label="${name}: ${n} of 37 notes"><span style="width:${n/37*100}%"></span></div></div>`).join('');
+  ].map(([name,n]) => `<div class="theme"><p><span>${name}</span><strong>${n} (${Math.round(n/37*100)}%)</strong></p><div class="t" role="img" aria-label="${name}: ${n} of 37 notes"><span style="width:${n/37*100}%"></span></div></div>`).join('');
 
   /* ---------- Infographic pictograms ---------- */
   const PERSON = 'M5 2.6a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0-4.6zM1.6 15.6v-4.4c0-1.9 1.5-3.2 3.4-3.2s3.4 1.3 3.4 3.2v4.4z';
@@ -1432,6 +1478,19 @@ details.table th{font-weight:700;color:var(--ink)}
     new IntersectionObserver((es,o)=>{ es.forEach(e=>{ if(e.isIntersecting){ fillRings(); o.disconnect(); } }); }, {threshold:.5}).observe(document.querySelector('.rings'));
   } else fillRings();
   addEventListener('beforeprint', fillRings);
+
+  /* ---------- Evidence strength ---------- */
+  const S = {4:'Strong',3:'Moderate',2:'Weak',1:'Insufficient'};
+  document.getElementById('strength').innerHTML = [
+    ['Who is missing from the results','18 of 70 have no post-test',4],
+    ['Did scores change?','Matched pairs, large effects',3],
+    ['How many reached 85%?','Depends on the confirmed pass mark',3],
+    ['Did starting point matter?','Strong pattern, partly regression to the mean',3],
+    ['Work recorded at exit','Short staff notes, one coder so far',3],
+    ['Did gains differ by cohort or group?','Small groups, exploratory',2],
+    ['Do score gains go with work?','21 and 8 learners',2],
+    ['Do results differ for men?','Only 3 men with exit notes',1]
+  ].map(([q,why,s]) => `<div class="srow"><p>${q}<small>${why}</small></p><div class="meter s${s}" role="img" aria-label="${S[s]} evidence"><i></i><i></i><i></i><i></i></div><b>${S[s]}</b></div>`).join('');
 
   /* ---------- Testimony theme dots ---------- */
   document.getElementById('tdots').innerHTML = [
