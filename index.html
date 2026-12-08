@@ -465,6 +465,30 @@ details.table th{font-weight:700;color:var(--ink)}
   .meta{margin-bottom:14px}.meta div{padding:8px 10px 8px 0}
   .srctable{font-size:.88rem}
 }
+
+/* Evidence funnel */
+.funnel{display:grid;gap:10px;margin:18px 0 6px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center}
+.fbar{height:38px;border-radius:5px;background:var(--navy);display:flex;align-items:center;padding:0 12px;color:#fff;font:700 .95rem/1 var(--sans);font-variant-numeric:tabular-nums;min-width:44px;transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.fbar.soft{background:var(--slate)}
+.fbar.zero{background:transparent;border:2px dashed var(--orange-ink);color:var(--orange-ink)}
+.frow small{font-size:.86rem;color:var(--muted);line-height:1.35}
+.frow small b{display:block;color:var(--ink);font-size:.92rem}
+.pre-anim .fbar{transform:scaleX(0)}
+/* Testimony theme dots */
+.tdots{display:grid;gap:14px;margin:16px 0 4px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.trow p{margin:0;font-size:.95rem;color:var(--ink);font-weight:600}
+.trow p small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.trow .dots{display:flex;gap:6px}
+.trow .dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);transition:background .4s ease}
+.trow .dots i.on{background:var(--navy)}
+.trow .ct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:.9rem;min-width:3.2em;text-align:right}
+.lang{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.lang span{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper)}
+.lang span b{color:var(--ink)}
+@media (max-width:760px){.frow{grid-template-columns:1fr}.trow{grid-template-columns:1fr}.trow .dots i{width:15px;height:15px}}
+@media print{.pre-anim .fbar{transform:none}}
 </style>
 </head>
 <body>
@@ -537,7 +561,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <div class="stat"><b>70</b><small>Learner records</small></div>
       <div class="stat"><b>80%</b><small>Matched learners improved in basic computer skills (n=50)</small></div>
       <div class="stat"><b>94%</b><small>Matched learners improved in internet skills (n=51)</small></div>
-      <div class="stat"><b>5</b><small>Historical learner testimonies reviewed</small></div>
+      <div class="stat"><b>8</b><small>Learner testimonies coded, in English and Spanish</small></div>
     </div>
   </div>
 </section>
@@ -572,7 +596,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <li><span class="ev ev-records">Program records</span><p><strong>80% and 94%</strong> of matched learners improved in basic computer and internet skills.</p></li>
         <li><span class="ev ev-records">Program records</span><p><strong>64% and 59%</strong> remained below the 85% benchmark after the program.</p></li>
         <li><span class="ev ev-records">Program records</span><p><strong>26% of records</strong> have a pre-score but no post-score.</p></li>
-        <li><span class="ev ev-testimony">Learner testimonies</span><p><strong>Mentorship and confidence</strong> appear repeatedly in learner accounts.</p></li>
+        <li><span class="ev ev-testimony">Learner testimonies</span><p><strong>7 of 8 testimonies</strong> describe instructors as mentors who cared about more than finishing the class.</p></li>
         <li><span class="ev ev-stakeholder">Stakeholder perspective</span><p><strong>Device fit, practice and capacity</strong> may shape outcomes as much as instruction.</p></li>
       </ul>
     </div>
@@ -614,7 +638,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <p>Every section is labeled by where its claims come from. The shapes stay the same in print and for readers who cannot distinguish colors.</p>
       <ul>
         <li><span class="ev ev-records">Program records</span><br>Assessment scores and staff exit notes. Reported figures, rounded.</li>
-        <li><span class="ev ev-testimony">Learner testimonies</span><br>Five historical accounts, paraphrased. Selected and positive.</li>
+        <li><span class="ev ev-testimony">Learner testimonies</span><br>Eight historical accounts from English- and Spanish-speaking cohorts, paraphrased. Selected and positive.</li>
         <li><span class="ev ev-stakeholder">Stakeholder perspective</span><br>Observations from program leadership and staff during community sensemaking.</li>
         <li><span class="ev ev-proposed">Proposed or untested</span><br>Hypotheses, future directions and recommendations. Not evaluated.</li>
       </ul>
@@ -640,9 +664,10 @@ details.table th{font-weight:700;color:var(--ink)}
         <thead><tr><th scope="col">Source</th><th scope="col">Size</th><th scope="col">Used for</th><th scope="col">Analysis</th></tr></thead>
         <tbody>
           <tr><th scope="row"><span class="ev ev-records">Program records</span>Historical participant records</th><td>70 records</td><td>Who was served and who is missing from outcome data</td><td>Descriptive summaries; comparison of baseline scores for learners with and without post-scores</td></tr>
-          <tr><th scope="row"><span class="ev ev-records">Program records</span>Northstar pre- and post-assessments</th><td>Matched pairs: n = 50 (basic computer), n = 51 (internet)</td><td>Question 2: change in competency</td><td>Median scores; mean change with 95% confidence intervals; sign tests; correlation of gains with baseline; exploratory cohort and demographic comparisons; share reaching the 85% benchmark</td></tr>
+          <tr><th scope="row"><span class="ev ev-records">Program records</span>Northstar pre- and post-assessments</th><td>Matched pairs: n = 50 (basic computer), n = 51 (internet)</td><td>Question 2: change in competency</td><td>Median scores; paired t-tests with mean change, 95% confidence intervals and effect sizes; correlation of gains with baseline; exploratory cohort and demographic comparisons; share reaching the 85% benchmark</td></tr>
           <tr><th scope="row"><span class="ev ev-records">Program records</span>Staff exit notes on employment</th><td>37 records</td><td>Employment status at exit</td><td>Counts by status; preliminary thematic classification by a single coder</td></tr>
-          <tr><th scope="row"><span class="ev ev-testimony">Learner testimonies</span>Historical written testimonies</th><td>5 testimonies</td><td>Question 1 and possible mechanisms of change</td><td>Qualitative thematic analysis; paraphrased for confidentiality</td></tr>
+          <tr><th scope="row"><span class="ev ev-testimony">Learner testimonies</span>Historical written testimonies</th><td>8 testimonies (5 English-speaking cohort, 3 Spanish-speaking cohort)</td><td>Question 1 and possible mechanisms of change</td><td>Coded and grouped into five themes by a single coder; paraphrased for confidentiality</td></tr>
+          <tr><th scope="row"><span class="ev ev-method">Method</span>Planned learner focus group</th><td>0 participants</td><td>Intended to hear directly from former learners about use, benefits and barriers</td><td>Not conducted. Partners contacted former learners, but none confirmed participation</td></tr>
           <tr><th scope="row"><span class="ev ev-stakeholder">Stakeholder perspective</span>Community sensemaking discussion</th><td>One discussion with leadership and program staff, December 2026</td><td>Interpreting findings, defining success, identifying barriers and future directions</td><td>Notes paraphrased and presented collectively</td></tr>
           <tr><th scope="row"><span class="ev ev-method">Method</span>Faculty review</th><td>Course instructor</td><td>Methodological rigor and interpretation</td><td>Feedback incorporated into conclusions and claim boundaries</td></tr>
         </tbody>
@@ -661,6 +686,7 @@ details.table th{font-weight:700;color:var(--ink)}
           <li>No comparison group, so change cannot be attributed to the program.</li>
           <li>Missing post-assessments for 26% of records.</li>
           <li>Small samples and a single qualitative coder.</li>
+          <li>No former learners joined the planned focus group, so learners speak only through testimonies written at program end.</li>
         </ul>
       </article>
     </div>
@@ -696,7 +722,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <p class="source">Source: Northstar pre- and post-assessments, learners with both scores. Figures as reported in the evaluation summary.</p>
     </figure>
 
-    <div class="note"><strong>Reported mean gains:</strong> +10 percentage points in basic computer skills (95% CI: +6 to +13); +12 points in internet skills (95% CI: +8 to +16). Both sign tests p &lt; .001. The community partner confirmed the 85% passing benchmark for certification; passing the assessment is not the same as verifying certificate receipt.</div>
+    <div class="note"><strong>How big were the gains?</strong> Basic computer skills rose by an average of +10 percentage points (95% CI: +6 to +13; paired t-test, t(49) = 5.65, p &lt; .001). Internet skills rose by +12 points (95% CI: +8 to +16; t(50) = 5.54, p &lt; .001). Both are large effects by conventional standards (Cohen's d<sub>z</sub> = 0.80 and 0.78). The community partner confirmed the 85% passing benchmark for certification; passing the assessment is not the same as verifying certificate receipt.</div>
   </div>
 </section>
 
@@ -730,8 +756,8 @@ details.table th{font-weight:700;color:var(--ink)}
       </article>
     </div>
     <div class="grid" style="margin-top:20px">
-      <article class="panel"><h3>Starting point matters</h3><p>Lower baseline scores were associated with larger gains (reported correlations −0.71 and −0.66). Ceiling effects and regression to the mean may explain part of the relationship.</p></article>
-      <article class="panel"><h3>Differences are inconclusive</h3><p>Cohort and demographic comparisons did not show clear differences in change. Small samples limit precision; absence of significance does not establish equivalence.</p></article>
+      <article class="panel"><h3>Starting point matters</h3><p>Lower baseline scores were associated with larger gains (reported correlations −0.71 and −0.66). In basic computer skills, learners who started below 85% gained about 13 points on average, while those already at or above it gained almost nothing. Ceiling effects and regression to the mean may explain part of the relationship.</p></article>
+      <article class="panel"><h3>Differences are inconclusive</h3><p>Gains did not differ significantly by cohort year, age, race and ethnicity, location, education or income. Small samples limit precision, so this does not prove the program worked equally for everyone. Gender could not be compared because fewer than 1 in 10 learners were men.</p></article>
     </div>
   </div>
 </section>
@@ -767,6 +793,19 @@ details.table th{font-weight:700;color:var(--ink)}
         <div class="note" style="margin-top:16px"><span class="ev ev-stakeholder" style="margin-bottom:10px">Stakeholder perspective</span><br>Staff described several possible reasons: one cohort that could not be completed, learners who stopped attending, family and time demands, reluctance to repeat testing and computer discomfort. Open seats were sometimes refilled from a waiting list. Individual reasons and completion status are not established by missing scores alone.</div>
       </article>
     </div>
+
+    <figure class="figure" style="margin:20px 0 0">
+      <div class="fighead"><div><p class="fignum">Figure 3b</p><h3>How much of the learner story each source can tell</h3></div></div>
+      <div class="funnel" id="funnel">
+        <div class="frow"><div class="fbar" style="width:100%">70</div><small><b>Learner records</b>Everyone in the program records, 2020 to 2025</small></div>
+        <div class="frow"><div class="fbar" style="width:72.9%">51</div><small><b>Matched internet scores</b>Pre and post, so change can be measured (50 for basic computer)</small></div>
+        <div class="frow"><div class="fbar soft" style="width:52.9%">37</div><small><b>Staff exit notes</b>Brief notes on work status at exit</small></div>
+        <div class="frow"><div class="fbar soft" style="width:11.4%">8</div><small><b>Testimonies coded</b>Written at program end, largely for funding</small></div>
+        <div class="frow"><div class="fbar zero" style="width:0">0</div><small><b>Former learners interviewed</b>The planned focus group drew no participants</small></div>
+      </div>
+      <p class="caption" style="margin-top:12px">Bar length is proportional to the 70 learner records. Sources overlap and are not nested.</p>
+    </figure>
+    <div class="note limit"><strong>What this means:</strong> Scores tell us a lot about change for most learners. Very little comes from learners in their own words, and nothing comes from learners who left early or had a hard time. Their experiences are the biggest gap in this evaluation.</div>
   </div>
 </section>
 
@@ -816,7 +855,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <div>
         <p class="kicker">Qualitative evidence <span class="ev ev-testimony">Learner testimonies</span></p>
         <h2>Learning is relational.</h2>
-        <p class="dek">Five historical testimonies offer context for how participants experienced the program. The summaries below are paraphrased to protect identities.</p>
+        <p class="dek">Eight testimonies, five from the English-speaking cohort and three from the Spanish-speaking cohort, were coded and grouped into five themes. The summaries below are paraphrased to protect identities.</p>
       </div>
     </header>
     <div class="body">
@@ -826,7 +865,17 @@ details.table th{font-weight:700;color:var(--ink)}
         <article><p class="label">Psychological</p><h3>Self-efficacy</h3><p>Some learners described greater confidence, hope and willingness to pursue educational or career opportunities.</p></article>
         <article><p class="label">Practical</p><h3>Work and access</h3><p>Accounts connected digital tools to career or business aspirations and highlighted the role of technology access.</p></article>
       </div>
-      <div class="note limit"><strong>Limits:</strong> These five selected, positive testimonies cannot represent every learner. Many applications are prospective or described during participation, not verified long-term outcomes.</div>
+
+      <figure class="figure" style="margin:28px 0 0">
+        <div class="fighead"><div><p class="fignum">Figure 5b</p><h3>How often each theme appeared</h3></div>
+          <div class="lang"><span><b>5</b> English-speaking cohort</span><span><b>3</b> Spanish-speaking cohort</span></div></div>
+        <p class="caption">Each circle is one testimony (n = 8). A filled circle means the theme appeared in that account.</p>
+        <div class="tdots" id="tdots"></div>
+        <p class="source">Source: coded learner testimonies. Single coder; themes overlap.</p>
+      </figure>
+
+      <div class="note" style="margin-top:20px"><span class="ev ev-testimony" style="margin-bottom:10px">Learner testimonies</span><br><strong>The ripple effect:</strong> Some accounts reached past the learner. One participant described becoming a better role model for her children. Another connected learning presentation software to building a nursing career. Others described a judgment-free classroom where it felt safe to not know something yet.</div>
+      <div class="note limit"><strong>Limits:</strong> All eight testimonies are positive, and they were gathered partly to support grant and funding applications. They cannot represent every learner, and most say nothing about barriers. Many applications are prospective or described during participation, not verified long-term outcomes.</div>
       <div class="note" style="margin-top:14px"><span class="ev ev-stakeholder" style="margin-bottom:10px">Stakeholder perspective</span><br><strong>How testimonies were gathered:</strong> Staff explained that learners usually wrote them at the end of the program in response to open prompts, such as describing how they felt now that they had finished. The prompts varied by instructor and did not ask about challenges. Staff recalled that the most common struggles were with the computer itself: typing, fear of the machine and a preference for phones or tablets.</div>
     </div>
   </div>
@@ -1027,7 +1076,7 @@ details.table th{font-weight:700;color:var(--ink)}
       <article class="panel">
         <h3>Supported by the records</h3>
         <ul>
-          <li>Matched learners showed short-term improvement in both assessment domains.</li>
+          <li>Matched learners showed short-term improvement in both assessment domains, with large effect sizes.</li>
           <li>Most matched learners remained below the confirmed 85% benchmark.</li>
           <li>Historical testimonies describe perceived benefits and relational support.</li>
           <li>Community partners identify confidence and functional independence as meaningful additional criteria.</li>
@@ -1040,8 +1089,8 @@ details.table th{font-weight:700;color:var(--ink)}
     </div>
     <div class="panel sources">
       <h3>Evidence notes</h3>
-      <details open><summary>Quantitative source</summary><p>The team's summary worksheet reports 70 records, paired assessment results, sign tests, confidence intervals, exploratory comparisons and employment note classifications. Figures are reproduced as reported and rounded. The public case study does not include underlying learner records or independently recalculate these estimates.</p></details>
-      <details><summary>Qualitative source</summary><p>Five historical testimonies were reviewed for broad recurring themes. The public version contains paraphrases only. The original testimony selection process and full representation are unknown.</p></details>
+      <details open><summary>Quantitative source</summary><p>The team's summary worksheet reports 70 records, paired assessment results, paired t-tests, effect sizes, confidence intervals, exploratory comparisons and employment note classifications. Figures are reproduced as reported and rounded. The public case study does not include underlying learner records or independently recalculate these estimates.</p></details>
+      <details><summary>Qualitative source</summary><p>Eight historical testimonies (five English-speaking cohort, three Spanish-speaking cohort) were coded by a single coder and grouped into five themes. The public version contains paraphrases only. Testimonies were originally collected by program staff, partly for funding purposes, so they do not represent all learners. A planned focus group with former learners did not take place because no one confirmed participation.</p></details>
       <details><summary>Community sensemaking source</summary><p>December 2026 discussion with program representatives. Statements are paraphrased and presented collectively because automated speaker attribution is uncertain. These observations contextualize the findings; they are not independently measured outcomes or representative learner testimony.</p></details>
       <details><summary>Data ethics and dissemination</summary><p>Names, organization and location identifiers, individual narratives, original documents, raw scores and demographic breakdowns are excluded. No small subgroup breakdowns are shown. This is an educational case study, not an official organizational statement. No logos or affiliation claims are used.</p></details>
     </div>
@@ -1168,6 +1217,30 @@ details.table th{font-weight:700;color:var(--ink)}
   document.getElementById('themes').innerHTML = [
     ['Keeping or growing a job',17],['Unemployment / job search',11],['Entering employment',10],['Gig / independent work',7]
   ].map(([name,n]) => `<div class="theme"><p><span>${name}</span><strong>${n}</strong></p><div class="t" role="img" aria-label="${name}: ${n} of 37 notes"><span style="width:${n/37*100}%"></span></div></div>`).join('');
+
+  /* ---------- Testimony theme dots ---------- */
+  document.getElementById('tdots').innerHTML = [
+    ['Practical digital skills','Google tools, email, typing, navigation',7],
+    ['Mentorship and holistic care','Instructors who believed in learners',7],
+    ['Confidence and self-efficacy','Overcoming self-doubt',6],
+    ['Safety, belonging and family ripple effects','Judgment-free space, peers, children',6],
+    ['Work, career and entrepreneurship','Promotion readiness, small business',5]
+  ].map(([name,sub,n]) => `<div class="trow"><p>${name}<small>${sub}</small></p><div style="display:flex;align-items:center;gap:12px"><div class="dots" role="img" aria-label="${name}: ${n} of 8 testimonies">${Array.from({length:8},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><span class="ct">${n} of 8</span></div></div>`).join('');
+
+  /* ---------- Funnel grows when scrolled into view ---------- */
+  const funnel = document.getElementById('funnel');
+  if (!reduce && 'IntersectionObserver' in window) {
+    funnel.classList.add('pre-anim');
+    new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { funnel.classList.remove('pre-anim'); o.disconnect(); } }); }, {threshold:.35}).observe(funnel);
+  }
+
+  /* ---------- Hero stats count up once ---------- */
+  if (!reduce) document.querySelectorAll('.stat b').forEach(b => {
+    const m = b.textContent.match(/^(\d+)(%?)$/); if (!m) return;
+    const end = +m[1], pct = m[2], t0 = performance.now(), dur = 1200;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(end * e) + pct; if (k < 1) requestAnimationFrame(step); };
+    b.textContent = '0' + pct; requestAnimationFrame(step);
+  });
 
   /* ---------- Contents, current-section indicator, progress ---------- */
   const slides = [...document.querySelectorAll('.deck')];
