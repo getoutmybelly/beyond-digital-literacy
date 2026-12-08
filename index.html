@@ -489,6 +489,80 @@ details.table th{font-weight:700;color:var(--ink)}
 .lang span b{color:var(--ink)}
 @media (max-width:760px){.frow{grid-template-columns:1fr}.trow{grid-template-columns:1fr}.trow .dots i{width:15px;height:15px}}
 @media print{.pre-anim .fbar{transform:none}}
+
+/* ------------------------------------------------------------------
+   At a glance: infographic page
+------------------------------------------------------------------- */
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gtile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.gtile.w2{grid-column:span 2}.gtile.w3{grid-column:1/-1}
+.gtile.navy{background:var(--navy);border-color:var(--navy);color:#dce5f2}
+.gtile.navy h3,.gtile.navy .gbig{color:#fff}
+.gtile .gk{font:700 .76rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink);margin:0 0 10px}
+.gtile.navy .gk{color:var(--peach)}
+.gtile h3{font-size:1.35rem;line-height:1.2;margin:0 0 6px}
+.gtile .gsub{font-size:.92rem;color:var(--muted);margin:0 0 14px}
+.gtile.navy .gsub{color:#b9c7da}
+.gbig{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,5vw,3.6rem);line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.gbig small{font-size:.38em;font-family:var(--sans);font-weight:700;color:var(--muted);margin-left:6px}
+.gnote{font-size:.82rem;color:var(--muted);margin:auto 0 0;padding-top:12px;line-height:1.45}
+.gtile.navy .gnote{color:#9fb0c7}
+/* pictograms */
+.picto{display:grid;gap:4px;margin:4px 0 6px}
+.picto svg{width:100%;height:auto;display:block}
+.p-on{fill:var(--navy)}.p-new{fill:var(--orange)}.p-off{fill:var(--line)}.p-miss{fill:none;stroke:var(--orange);stroke-width:1.6}
+.p-slate{fill:var(--slate)}.p-sand{fill:var(--sand)}
+.pk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.pk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.prow-label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.prow-label span:last-child{font-weight:600;color:var(--muted)}
+/* rings */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0}
+.ring{text-align:center}
+.ring svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto}
+.ring .rc{fill:none;stroke:var(--line-2);stroke-width:12}
+.ring .rv{fill:none;stroke:var(--navy);stroke-width:12;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.ring .rv.alt{stroke:var(--orange)}
+.ring text{font-family:var(--serif);font-weight:600;fill:var(--ink)}
+.ring p{font-size:.82rem;color:var(--muted);margin:6px 0 0;line-height:1.35}
+.ring p b{display:block;color:var(--ink);font-size:.9rem}
+/* gains */
+.gains{display:grid;gap:14px;margin:4px 0}
+.gain{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.gain .gbig{font-size:2.6rem;color:var(--orange-ink)}
+.gain p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.35}
+.gain p b{display:block;color:var(--ink)}
+.gain .bar{grid-column:1/-1;height:8px;background:var(--line-2);border-radius:4px;position:relative}
+.gain .bar span{position:absolute;top:0;bottom:0;background:var(--navy);border-radius:4px}
+.gain .bar i{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--orange-ink)}
+/* voices tile */
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.bubbles svg{width:28px;height:25px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.vs div{border-radius:10px;padding:12px 14px;background:#ffffff10;border:1px solid #ffffff22}
+.vs b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1;color:#fff}
+.vs .zero b{color:var(--peach)}
+.vs small{display:block;font-size:.8rem;color:#c3d0e2;margin-top:6px;line-height:1.35}
+/* takeaway band */
+.takeaway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.takeaway div{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:4px 22px}
+.takeaway div+div{border-left:1px solid #ffffff26}
+.takeaway div:first-child{padding-left:0}
+.takeaway svg{width:52px;height:52px}
+.takeaway b{display:block;font-family:var(--serif);font-size:1.25rem;color:#fff;line-height:1.2;margin-bottom:4px}
+.takeaway p{margin:0;font-size:.9rem;color:#c3d0e2;line-height:1.45}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;font-size:.9rem;color:var(--navy);text-decoration:none;border:1.5px solid var(--navy);border-radius:999px;padding:.55rem 1.1rem}
+.dl:hover{background:var(--navy);color:#fff}
+/* recommendation icons */
+.recs.ic li::before{content:none}
+.recs.ic li{grid-template-columns:52px 1fr}
+.recs .ri{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.recs .ri svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recs .ri.lo{background:var(--orange)}
+.recs .tag{display:inline-block;font:700 .7rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:6px}
+@media (max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gtile.w2{grid-column:1/-1}.takeaway{grid-template-columns:1fr}.takeaway div{padding:14px 0!important;border-left:0!important}.takeaway div+div{border-top:1px solid #ffffff26}}
+@media (max-width:760px){.glance{grid-template-columns:1fr}.gtile{padding:20px}}
+@media print{.glance{gap:10px}.gtile{padding:14px 16px;break-inside:avoid}.dl{display:none}}
 </style>
 </head>
 <body>
@@ -520,7 +594,7 @@ details.table th{font-weight:700;color:var(--ink)}
         <p class="hero-meta">A mixed-methods program evaluation, presented as an educational case study</p>
         <h1>Beyond digital literacy.</h1>
         <p class="lede">What happens when digital skills become a pathway to confidence, independence and opportunity?</p>
-        <a class="hero-cta" href="#summary">Explore the evidence</a>
+        <a class="hero-cta" href="#glance">See it at a glance</a>
         <div class="tags" aria-label="Scope of this case study"><span>De-identified</span><span>Aggregate evidence</span><span>Association, not impact</span></div>
       </div>
 
@@ -566,11 +640,111 @@ details.table th{font-weight:700;color:var(--ink)}
   </div>
 </section>
 
+<!-- AT A GLANCE (infographic) -->
+<section class="slide deck alt" id="glance" data-title="The evaluation in one picture." data-chapter="Framing">
+  <div class="inner">
+    <header class="sectionhead">
+      <span class="num">01</span>
+      <div>
+        <p class="kicker">At a glance <span class="ev ev-records">Program records</span><span class="ev ev-testimony">Learner testimonies</span></p>
+        <h2>The evaluation in one picture.</h2>
+        <p class="dek">Every figure on this page comes from the sections that follow. Each person icon is one learner.</p>
+      </div>
+    </header>
+
+    <div class="glance" id="glanceGrid">
+      <article class="gtile w2">
+        <p class="gk">Who we can measure</p>
+        <h3>70 learners enrolled. 52 took both tests.</h3>
+        <p class="gsub">Outlined icons are the 18 learners with a pre-test but no post-test. Their story is missing from the results.</p>
+        <div class="picto" id="pEnrolled" role="img" aria-label="70 learner icons: 52 filled, 18 outlined for missing post-tests"></div>
+        <div class="pk"><span><i style="background:var(--navy)"></i>Has a post-test</span><span><i style="border:2px solid var(--orange)"></i>Pre-test only (18 of 70)</span></div>
+        <p class="gnote">Learners who left started lower, and staff often refilled their seats, so the measured gains probably run high.</p>
+      </article>
+
+      <article class="gtile">
+        <p class="gk">Did scores go up?</p>
+        <h3>Most learners improved</h3>
+        <div class="rings">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle class="rc" cx="60" cy="60" r="48"/><circle class="rv" cx="60" cy="60" r="48" data-v="80"/><text x="60" y="68" text-anchor="middle" font-size="26">80%</text></svg><p><b>40 of 50</b>Basic Computer Skills</p></div>
+          <div class="ring"><svg viewBox="0 0 120 120"><circle class="rc" cx="60" cy="60" r="48"/><circle class="rv alt" cx="60" cy="60" r="48" data-v="94"/><text x="60" y="68" text-anchor="middle" font-size="26">94%</text></svg><p><b>48 of 51</b>Internet Basics</p></div>
+        </div>
+        <p class="gnote">Among learners with both tests. Without a comparison group, gains cannot be credited to the program alone.</p>
+      </article>
+
+      <article class="gtile">
+        <p class="gk">By how much?</p>
+        <h3>Large average gains</h3>
+        <div class="gains">
+          <div class="gain"><span class="gbig">+10</span><p><b>points, Basic Computer Skills</b>Median 76% → 82%</p><div class="bar" aria-hidden="true"><span style="left:76%;width:6%"></span><i style="left:85%"></i></div></div>
+          <div class="gain"><span class="gbig">+12</span><p><b>points, Internet Basics</b>Median 70% → 82%</p><div class="bar" aria-hidden="true"><span style="left:70%;width:12%"></span><i style="left:85%"></i></div></div>
+        </div>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)">
+          <p class="gk" style="margin-bottom:8px">Who gained most</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><span class="gbig" style="font-size:2.2rem">+13</span><p style="margin:4px 0 0;font-size:.82rem;color:var(--muted);line-height:1.35">Started below 85%</p></div>
+            <div><span class="gbig" style="font-size:2.2rem;color:var(--slate)">0</span><p style="margin:4px 0 0;font-size:.82rem;color:var(--muted);line-height:1.35">Started at or above 85%</p></div>
+          </div>
+        </div>
+        <p class="gnote">Bars show the median moving toward the dashed 85% line. Effect sizes: d<sub>z</sub> = 0.80 and 0.78. Low-starter figures are Basic Computer Skills; regression to the mean may explain part of the gap.</p>
+      </article>
+
+      <article class="gtile w2">
+        <p class="gk">Did they pass?</p>
+        <h3>More passed, but most are not there yet</h3>
+        <p class="gsub">Northstar's passing standard is 85%. Navy passed before the program, orange passed for the first time after it, gray is still below.</p>
+        <div class="prow-label"><span>Basic Computer Skills</span><span>11 → 18 of 50 passing</span></div>
+        <div class="picto" id="pPassBC" role="img" aria-label="50 learners: 11 passing before, 7 newly passing after, 32 still below 85%"></div>
+        <div class="prow-label"><span>Internet Basics</span><span>14 → 21 of 51 passing</span></div>
+        <div class="picto" id="pPassI" role="img" aria-label="51 learners: 14 passing before, 7 newly passing after, 30 still below 85%"></div>
+        <div class="pk"><span><i style="background:var(--navy)"></i>Passing before</span><span><i style="background:var(--orange)"></i>Newly passing after</span><span><i style="background:var(--line)"></i>Still below 85%</span></div>
+        <p class="gnote">Shows the net change in the number passing. Counts are derived from reported percentages.</p>
+      </article>
+
+      <article class="gtile">
+        <p class="gk">Work at exit</p>
+        <h3>24 of 37 were working</h3>
+        <div class="picto" id="pWork" role="img" aria-label="37 learners with exit notes: 24 working, 8 not working, 5 uncertain"></div>
+        <div class="pk"><span><i style="background:var(--navy)"></i>Working (24)</span><span><i style="background:var(--slate)"></i>Not working (8)</span><span><i style="background:var(--sand)"></i>Uncertain (5)</span></div>
+        <p class="gnote">No record of who had work at entry, so this is a snapshot, not a change caused by the program.</p>
+      </article>
+
+      <article class="gtile navy">
+        <p class="gk">Whose voices?</p>
+        <h3>Learners spoke only through testimonials</h3>
+        <div class="vs">
+          <div><b>8</b><small>Positive testimonials collected for funding (5 English, 3 Spanish)</small></div>
+          <div class="zero"><b>0</b><small>Former learners we could interview. The planned panels drew no one.</small></div>
+        </div>
+        <p class="gnote">So we know what learners chose to praise, and almost nothing about barriers.</p>
+      </article>
+
+      <article class="gtile navy">
+        <p class="gk">What learners described</p>
+        <h3>Skills, then confidence, credited to instructors</h3>
+        <div class="bubbles" id="pThemes" aria-hidden="true"></div>
+        <p style="margin:0;color:#dce5f2">Learners described mastering everyday tools, then a shift from doubting to trusting they could learn. Many credited instructors who cared about more than finishing the class.</p>
+        <p class="gnote">From eight curated testimonials. They show what learners chose to share, not how common it was.</p>
+      </article>
+
+      <article class="gtile navy w3">
+        <p class="gk">The bottom line</p>
+        <div class="takeaway">
+          <div><svg viewBox="0 0 52 52" fill="none" stroke="#ffb08f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l12-12 8 8 16-18"/><path d="M34 18h10v10"/></svg><span><b>Skills grew.</b><p>Most learners who took both tests improved, with large average gains.</p></span></div>
+          <div><svg viewBox="0 0 52 52" fill="none" stroke="#ffb08f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="22" r="12"/><path d="M19 32l-4 14 11-6 11 6-4-14"/></svg><span><b>Most are not certified yet.</b><p>About 3 in 5 still finished below the 85% passing standard.</p></span></div>
+          <div><svg viewBox="0 0 52 52" fill="none" stroke="#ffb08f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="18"/><path d="M21 21a5 5 0 1 1 7 4.5c-1.5.8-2 1.7-2 3.5"/><path d="M26 35v.5"/></svg><span><b>What happens next is unknown.</b><p>No follow-up after the last class, and no word from learners who left.</p></span></div>
+        </div>
+      </article>
+    </div>
+    <a class="dl" href="infographic.png" download>Download this page as an image</a>
+  </div>
+</section>
+
 <!-- EXECUTIVE SUMMARY -->
 <section class="slide deck" id="summary" data-title="The evaluation at a glance." data-chapter="Framing">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">01</span>
+      <span class="num">02</span>
       <div>
         <p class="kicker">Executive summary <span class="ev ev-method">Method</span></p>
         <h2>The evaluation at a glance.</h2>
@@ -619,7 +793,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="overview" data-title="Three questions. Multiple sources." data-chapter="Framing">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">02</span>
+      <span class="num">03</span>
       <div>
         <p class="kicker">Evaluation framework <span class="ev ev-method">Method</span></p>
         <h2>Three questions. Multiple sources.</h2>
@@ -650,7 +824,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="methods" data-title="How the evaluation was done." data-chapter="Framing">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">03</span>
+      <span class="num">04</span>
       <div>
         <p class="kicker">Methodology <span class="ev ev-method">Method</span></p>
         <h2>How the evaluation was done.</h2>
@@ -700,7 +874,7 @@ details.table th{font-weight:700;color:var(--ink)}
   <div class="chapter">What the records show</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <div>
         <p class="kicker">Quantitative findings <span class="ev ev-records">Program records</span></p>
         <h2>Scores improved in both domains.</h2>
@@ -744,7 +918,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="variation" data-title="Improvement is not the same as mastery." data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <div>
         <p class="kicker">Variation and proficiency <span class="ev ev-records">Program records</span></p>
         <h2>Improvement is not the same as mastery.</h2>
@@ -780,7 +954,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="missing" data-title="Who is missing from the outcome story?" data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">06</span>
+      <span class="num">07</span>
       <div>
         <p class="kicker">Representation <span class="ev ev-records">Program records</span></p>
         <h2>Who is missing from the outcome story?</h2>
@@ -827,7 +1001,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="employment" data-title="Work at exit is not work caused by the program." data-chapter="What the records show">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">07</span>
+      <span class="num">08</span>
       <div>
         <p class="kicker">Economic opportunity <span class="ev ev-records">Program records</span></p>
         <h2>Work at exit is not work caused by the program.</h2>
@@ -866,7 +1040,7 @@ details.table th{font-weight:700;color:var(--ink)}
   <div class="chapter">What people described</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">08</span>
+      <span class="num">09</span>
       <div>
         <p class="kicker">Qualitative evidence <span class="ev ev-testimony">Learner testimonies</span></p>
         <h2>Learning is relational.</h2>
@@ -900,7 +1074,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck dark" id="success" data-title="Success has more than one dimension." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">09</span>
+      <span class="num">10</span>
       <div>
         <p class="kicker">Community-informed evaluation criteria <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>Success has more than one dimension.</h2>
@@ -935,7 +1109,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="sensemaking" data-title="The people behind the numbers." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">10</span>
+      <span class="num">11</span>
       <div>
         <p class="kicker">Participatory interpretation <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>The people behind the numbers.</h2>
@@ -958,7 +1132,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="equity" data-title="The barrier is not always a lack of skill." data-chapter="What people described">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">11</span>
+      <span class="num">12</span>
       <div>
         <p class="kicker">Digital equity <span class="ev ev-stakeholder">Stakeholder perspective</span></p>
         <h2>The barrier is not always a lack of skill.</h2>
@@ -1000,7 +1174,7 @@ details.table th{font-weight:700;color:var(--ink)}
   <div class="chapter">Interpretation and next steps</div>
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">12</span>
+      <span class="num">13</span>
       <div>
         <p class="kicker">Program theory <span class="ev ev-proposed">Hypothesis to test</span></p>
         <h2>A possible pathway to change.</h2>
@@ -1027,7 +1201,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="navigator" data-title="From instruction to digital navigation." data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">13</span>
+      <span class="num">14</span>
       <div>
         <p class="kicker">Future direction <span class="ev ev-proposed">Proposed direction</span></p>
         <h2>From instruction to digital navigation.</h2>
@@ -1062,20 +1236,20 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck" id="actions" data-title="Make the next evaluation stronger." data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">14</span>
+      <span class="num">15</span>
       <div>
         <p class="kicker">From evidence to action <span class="ev ev-proposed">Recommendations</span></p>
         <h2>Make the next evaluation stronger.</h2>
         <p class="dek">The gap that recurs across every section is that the program cannot see what happens after the last class, or why some learners leave before it. The first three steps are low-cost additions to routine practice that would let the next evaluation answer what this one could not.</p>
       </div>
     </header>
-    <ol class="recs">
-      <li><div><strong>Record why learners leave.</strong><p>At exit, note a short reason for any learner who stops attending, using a fixed list plus a free-text option. Confirm completion status for past learners without post-tests.</p></div></li>
-      <li><div><strong>Measure comfort directly.</strong><p>Add a brief digital-comfort item at enrollment and exit, so the outcome partners value most is measured rather than inferred. Keep the 85% benchmark for certification.</p></div></li>
-      <li><div><strong>Follow up at 90 days.</strong><p>One phone or text check asking whether the learner is using the skills, has sought or changed work, and wants more help. Record employment at entry too, so change can be seen.</p></div></li>
-      <li><div><strong>Decide who the program is for.</strong><p>Only 7 of 70 learners were men. Leadership and the board should decide whether men are an intended population; if so, test outreach beyond school events in one cohort.</p></div></li>
-      <li><div><strong>Explore digital navigation and continued access.</strong><p>Pilot individualized support, device and connectivity referrals, and follow-up; evaluate feasibility before expansion.</p></div></li>
-      <li><div><strong>Strengthen qualitative rigor.</strong><p>Have a second coder independently code a sample of future testimonials or interviews, and reconcile differences before reporting themes.</p></div></li>
+    <ol class="recs ic">
+      <li><span class="ri lo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg></span><div><span class="tag">Low cost</span><strong>Record why learners leave.</strong><p>At exit, note a short reason for any learner who stops attending, using a fixed list plus a free-text option. Confirm completion status for past learners without post-tests.</p></div></li>
+      <li><span class="ri lo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span><div><span class="tag">Low cost</span><strong>Measure comfort directly.</strong><p>Add a brief digital-comfort item at enrollment and exit, so the outcome partners value most is measured rather than inferred. Keep the 85% benchmark for certification.</p></div></li>
+      <li><span class="ri lo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><div><span class="tag">Low cost</span><strong>Follow up at 90 days.</strong><p>One phone or text check asking whether the learner is using the skills, has sought or changed work, and wants more help. Record employment at entry too, so change can be seen.</p></div></li>
+      <li><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg></span><div><strong>Decide who the program is for.</strong><p>Only 7 of 70 learners were men. Leadership and the board should decide whether men are an intended population; if so, test outreach beyond school events in one cohort.</p></div></li>
+      <li><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><strong>Explore digital navigation and continued access.</strong><p>Pilot individualized support, device and connectivity referrals, and follow-up; evaluate feasibility before expansion.</p></div></li>
+      <li><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg></span><div><strong>Strengthen qualitative rigor.</strong><p>Have a second coder independently code a sample of future testimonials or interviews, and reconcile differences before reporting themes.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1084,7 +1258,7 @@ details.table th{font-weight:700;color:var(--ink)}
 <section class="slide deck alt" id="limits" data-title="What can we conclude?" data-chapter="Interpretation and next steps">
   <div class="inner">
     <header class="sectionhead">
-      <span class="num">15</span>
+      <span class="num">16</span>
       <div>
         <p class="kicker">Methods and claim boundaries <span class="ev ev-method">Method</span></p>
         <h2>What can we conclude?</h2>
@@ -1237,6 +1411,27 @@ details.table th{font-weight:700;color:var(--ink)}
   document.getElementById('themes').innerHTML = [
     ['Keeping or growing a job',17],['Unemployment / job search',11],['Entering employment',10],['Gig / independent work',7]
   ].map(([name,n]) => `<div class="theme"><p><span>${name}</span><strong>${n}</strong></p><div class="t" role="img" aria-label="${name}: ${n} of 37 notes"><span style="width:${n/37*100}%"></span></div></div>`).join('');
+
+  /* ---------- Infographic pictograms ---------- */
+  const PERSON = 'M5 2.6a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0-4.6zM1.6 15.6v-4.4c0-1.9 1.5-3.2 3.4-3.2s3.4 1.3 3.4 3.2v4.4z';
+  function picto(el, groups, perRow){
+    const total = groups.reduce((a,g)=>a+g[1],0), rows = Math.ceil(total/perRow), w = 10, h = 17, gx = 3, gy = 5;
+    let i = 0, out = '';
+    groups.forEach(([cls,n]) => { for (let k=0;k<n;k++,i++){ const x=(i%perRow)*(w+gx), y=Math.floor(i/perRow)*(h+gy); out += `<path class="${cls}" transform="translate(${x+.8},${y})" d="${PERSON}"/>`; } });
+    el.innerHTML = `<svg viewBox="0 0 ${perRow*(w+gx)} ${rows*(h+gy)}" aria-hidden="true">${out}</svg>`;
+  }
+  picto(document.getElementById('pEnrolled'), [['p-on',52],['p-miss',18]], 24);
+  picto(document.getElementById('pPassBC'), [['p-on',11],['p-new',7],['p-off',32]], 26);
+  picto(document.getElementById('pPassI'), [['p-on',14],['p-new',7],['p-off',30]], 26);
+  picto(document.getElementById('pWork'), [['p-on',24],['p-slate',8],['p-sand',5]], 13);
+  document.getElementById('pThemes').innerHTML = Array.from({length:8},()=>'<svg viewBox="0 0 34 30"><path d="M4 3h26a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H14l-7 6v-6H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#ffffff14" stroke="#ffb08f" stroke-width="1.6"/><path d="M9 10h16M9 14h10" stroke="#ffb08f" stroke-width="1.6" stroke-linecap="round"/></svg>').join('');
+  const C = 2*Math.PI*48, rv = document.querySelectorAll('.ring .rv');
+  rv.forEach(r => { r.style.strokeDasharray = C; r.style.strokeDashoffset = reduce ? C*(1 - r.dataset.v/100) : C; });
+  const fillRings = () => rv.forEach(r => r.style.strokeDashoffset = C*(1 - r.dataset.v/100));
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es,o)=>{ es.forEach(e=>{ if(e.isIntersecting){ fillRings(); o.disconnect(); } }); }, {threshold:.5}).observe(document.querySelector('.rings'));
+  } else fillRings();
+  addEventListener('beforeprint', fillRings);
 
   /* ---------- Testimony theme dots ---------- */
   document.getElementById('tdots').innerHTML = [
